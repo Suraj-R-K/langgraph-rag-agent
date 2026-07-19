@@ -29,7 +29,7 @@ def embed_pdf_tool(pdf_path: str):
     text_splitter = RecursiveCharacterTextSplitter(chunk_size=1000, chunk_overlap=200)
     docs = list(loader.load_and_split(text_splitter))
 
-    connection = get_vector_db_connection(vector_store_path)
+    connection = get_vector_db_connection()
     embeddings = get_embeddings_instance()
 
     SQLiteVec.from_documents(

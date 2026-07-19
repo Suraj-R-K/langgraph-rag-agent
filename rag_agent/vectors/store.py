@@ -14,12 +14,12 @@ _SHARED_CONNECTION = None
 _SHARED_STORE = None
 _SHARED_EMBEDDINGS = None
 
-def get_vector_db_connection(db_path: str = '../../vec.db') -> sqlite3.Connection:
+def get_vector_db_connection() -> sqlite3.Connection:
     """Returns a globally cached SQLite connection, creating it only once."""
     global _SHARED_CONNECTION
 
     if not _SHARED_CONNECTION:
-        _SHARED_CONNECTION = sqlite3.connect(db_path)
+        _SHARED_CONNECTION = sqlite3.connect(vector_store_path, check_same_thread=False)
 
         _SHARED_CONNECTION.row_factory = sqlite3.Row
 
@@ -43,7 +43,7 @@ def get_retriever_store() -> SQLiteVec:
     global _SHARED_STORE
     
     if not _SHARED_STORE:
-        connection = get_vector_db_connection(vector_store_path)
+        connection = get_vector_db_connection()
         embeddings = get_embeddings_instance()
 
         _SHARED_STORE = SQLiteVec(
